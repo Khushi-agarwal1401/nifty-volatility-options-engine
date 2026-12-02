@@ -20,7 +20,6 @@ def sample_option_chain_nifty():
     np.random.seed(42)
     spot = 24650.0
     strike_step = 50.0
-    n_strikes = 21  # -10 to +10 around ATM
 
     records = []
     for strike_offset in range(-10, 11):
@@ -219,7 +218,7 @@ class TestCalculatePcrDivergence:
             "spot_price": [24650.0] * 3,
         }
         result = calculate_pcr_divergence(pd.DataFrame(data))
-        assert result["pcr_volume"] == float('inf') or result["pcr_volume"] == 0.0
+        assert result["pcr_volume"] == 0.0
         assert result["anomaly_flag_volume"] == False
 
     def test_pcr_volume_thresholds(self, sample_chain_bullish, sample_chain_bearish):
@@ -295,7 +294,6 @@ class TestCalculatePcrDivergence:
         np.random.seed(42)
         spot = 24650.0
         strike_step = 50.0
-        n_strikes = 21
 
         records = []
         for strike_offset in range(-10, 11):
